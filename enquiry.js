@@ -1,7 +1,7 @@
 // RASTER project enquiries -> Supabase
 (function () {
   // ===== SUPABASE CONFIG: replace both placeholders =====
-  const SUPABASE_URL = 'https://vbjabblsahqgnysqqxin.supabase.co/rest/v1/'; // https://xxxx.supabase.co
+  const SUPABASE_URL = 'https://vbjabblsahqgnysqqxin.supabase.co'; // https://xxxx.supabase.co
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_V6c_PZ-1hW0DvRfjZueFtw_nc9-_EUZ'; // sb_publishable_...
   // Never put a secret key (sb_secret_...) or service_role key in this file.
   // ======================================================
