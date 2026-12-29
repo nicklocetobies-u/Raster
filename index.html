@@ -27,7 +27,7 @@ html{zoom:var(--z);overflow-x:clip}
 html{scroll-behavior:smooth}
 body{background:var(--black);color:var(--white);font-family:"IBM Plex Mono",monospace;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;max-width:100%}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1440px;margin:0:auto;padding-inline:clamp(16px,3vw,40px)}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:clamp(16px,3vw,40px)}
 header.bar{position:sticky;top:0;z-index:50;background:var(--black);border-bottom:1px solid var(--white)}
 header.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
 .logo{font-family:"Archivo Black",sans-serif;font-size:18px;letter-spacing:-.02em;text-transform:uppercase}
@@ -70,8 +70,6 @@ h2.big{font-family:"Archivo Black",sans-serif;font-size:clamp(2.2rem,6vw,4.8rem)
 .tag{border:1px solid var(--white);padding:4px 9px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .work{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--white);border-right:none;border-bottom:none}
 .proj{border-right:1px solid var(--white);border-bottom:1px solid var(--white);display:flex;flex-direction:column;transition:background .2s}
-.proj:hover,.proj.is-lit{background:var(--blue)}
-.proj:hover .proj-media,.proj.is-lit .proj-media{border-color:var(--white)}
 .proj.feature{grid-column:1/-1}
 .proj-media{border-bottom:1px solid var(--white);background:var(--grey);aspect-ratio:16/9;overflow:hidden}
 .proj.feature .proj-media{aspect-ratio:21/9}
@@ -80,7 +78,6 @@ h2.big{font-family:"Archivo Black",sans-serif;font-size:clamp(2.2rem,6vw,4.8rem)
 .proj-body .idx{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--acid);margin-bottom:auto}
 .proj-body h3{font-family:"Archivo Black",sans-serif;font-size:1.55rem;text-transform:uppercase;letter-spacing:-.02em;margin:40px 0 12px}
 .proj-body p{font-size:14px;color:#bdbdbd;flex:1;max-width:56ch}
-.proj:hover .proj-body p,.proj.is-lit .proj-body p{color:rgba(255,255,255,.9)}
 .proj-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .btn-visit{display:block;width:100%;margin-top:22px;text-align:center;background:var(--acid);color:var(--black);border:2px solid var(--acid);font-family:"Archivo Black",sans-serif;font-size:clamp(15px,1.7vw,21px);letter-spacing:.08em;text-transform:uppercase;padding:26px 26px;transition:all .15s}
 .btn-visit:hover{background:var(--black);color:var(--acid)}
@@ -90,12 +87,6 @@ h2.big{font-family:"Archivo Black",sans-serif;font-size:clamp(2.2rem,6vw,4.8rem)
 .svc-cat .cat-idx{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--acid);text-transform:uppercase}
 .svc-cat .cat-note{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--blue);text-transform:uppercase}
 .svc-group .svc{border-top:none}
-@media(max-width:700px){
-  .work{grid-template-columns:1fr}
-  .proj.feature{grid-column:auto}
-  .proj.feature .proj-media{aspect-ratio:16/10}
-  .proj-media{aspect-ratio:16/10}
-}
 .chans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid var(--white);border-left:none;border-top:none;overflow:hidden}
 .ch{padding:36px 14px;text-align:center;border-left:1px solid var(--white);border-bottom:1px solid var(--white);font-family:"Archivo Black",sans-serif;font-size:clamp(.95rem,1.7vw,1.3rem);letter-spacing:.06em;text-transform:uppercase;transition:all .15s;min-width:0;overflow:hidden}
 .ch:hover{background:var(--acid);color:var(--black)}
@@ -180,12 +171,6 @@ html.js .proj-media[data-img-reveal].img-in > .scan-overlay{clip-path:inset(0 0 
 @keyframes scanY{0%{opacity:1;top:0}85%{opacity:1}100%{opacity:0;top:100%}}
 html.js .ch[data-stamp]{opacity:0;transform:scale(1.18);filter:blur(6px)}
 html.js .ch[data-stamp].stamp-in{opacity:1;transform:none;filter:none;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1)}
-/* mobile: light work cards when they enter view (no reliable :hover on touch) */
-@media (hover:none),(pointer:coarse),(max-width:700px){
-  html.js .proj.is-lit{background:var(--blue)}
-  html.js .proj.is-lit .proj-body p{color:rgba(255,255,255,.9)}
-  html.js .proj.is-lit .proj-media{border-color:var(--white)}
-}
 html.js .stat[data-stat-pop] b,html.js .stat[data-stat-pop] span{opacity:0;transform:translateY(18px)}
 html.js .stat[data-stat-pop].stat-in b,html.js .stat[data-stat-pop].stat-in span{opacity:1;transform:none;transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--stat-d,0s)}
 html.js .stat[data-stat-pop].stat-in span{transition-delay:calc(var(--stat-d,0s) + .12s)}
@@ -231,6 +216,44 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 .hero h1 .ln{display:block}
 @media(min-width:901px){.hero h1{font-size:clamp(3.4rem,6.6vw,5.8rem)}}
 @media(max-width:560px){.hero h1{font-size:12vw}}
+
+/* ===== PROCESS DIVIDER ===== */
+.flow{border-bottom:1px solid var(--white)}
+.flow ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.flow li{display:flex;justify-content:center;align-items:center;gap:14px;padding-block:22px;font-family:"Archivo Black",sans-serif;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.flow li:not(:last-child)::after{content:"→";color:var(--acid)}
+/* ===== WORK LAYOUT: wide FITSOM, two compact cards ===== */
+.proj,.proj.feature{display:grid;grid-template-columns:44% minmax(0,1fr)}
+.proj.feature{grid-template-columns:62% minmax(0,1fr)}
+.proj .proj-media,.proj.feature .proj-media{aspect-ratio:auto;min-height:250px;border-bottom:none;border-right:1px solid var(--white)}
+.proj.feature .proj-media{min-height:440px}
+.proj .proj-media img{position:absolute;inset:0}
+.proj-body{padding:22px 20px;justify-content:center}
+.proj-body .idx{margin-bottom:0}
+.proj-body h3{margin:14px 0 8px}
+.proj-body p{font-size:13px;flex:none}
+.proj.feature .proj-body{padding:32px 28px}
+.proj.feature h3{font-size:2.2rem}
+.btn-visit{font-size:15px;padding:19px 16px}
+@media(max-width:1100px){
+  .proj,.proj.feature{display:flex}
+  .proj .proj-media,.proj.feature .proj-media{aspect-ratio:16/9;min-height:0;border-right:none;border-bottom:1px solid var(--white)}
+  .proj-body{justify-content:flex-start}
+}
+@media(max-width:700px){
+  .work{grid-template-columns:1fr}
+  .proj.feature{grid-column:auto}
+  .proj .proj-media{aspect-ratio:2/1}
+  .proj.feature .proj-media{aspect-ratio:4/3}
+  .proj-body,.proj.feature .proj-body{padding:18px 16px}
+  .proj.feature h3{font-size:1.8rem}
+  .flow ol{grid-template-columns:1fr 1fr;row-gap:0}
+  .flow li{font-size:12px;padding-block:14px}
+  .flow li:nth-child(2)::after{content:none}
+}
+@media(max-width:560px){
+  .hero p.lede{font-size:13.5px;line-height:1.65;margin-top:20px}
+}
 </style>
 <script>
 (function(){
@@ -288,9 +311,15 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
   </div>
 </header>
 
+<div class="flow">
+  <ol class="wrap">
+    <li>Design</li><li>Build</li><li>Launch</li><li>Advertise</li>
+  </ol>
+</div>
+
 <section id="work">
   <div class="wrap">
-    <div class="sec-label" data-label-wipe><span>[01] Selected work</span><span>One client · Two style studies</span></div>
+    <div class="sec-label" data-label-wipe><span>[01] Selected work</span><span>Designed and built by us</span></div>
     <h2 class="big" data-word-reveal>Finished work. No mockups.</h2>
     <div class="work">
       <article class="proj feature animate-on-scroll" data-fade-up>
@@ -453,14 +482,6 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
     window.__inViewIO=new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('animate');o.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
   }
   document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.animate-on-scroll').forEach(el=>window.__inViewIO.observe(el));});
-  document.addEventListener('DOMContentLoaded',()=>{
-    if(!('IntersectionObserver' in window))return;
-    if(!(window.matchMedia('(hover:none)').matches||window.matchMedia('(pointer:coarse)').matches||window.matchMedia('(max-width:700px)').matches))return;
-    var litIO=new IntersectionObserver(function(es){
-      es.forEach(function(e){e.target.classList.toggle('is-lit',e.isIntersecting);});
-    },{threshold:0,rootMargin:'0px 0px -10% 0px'});
-    document.querySelectorAll('.proj').forEach(function(el){litIO.observe(el);});
-  });
 })();
 </script>
 <script>
