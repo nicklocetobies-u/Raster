@@ -219,14 +219,16 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 
 /* ===== PROCESS DIVIDER ===== */
 .flow{border-bottom:1px solid var(--white)}
-.flow ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
-.flow li{display:flex;justify-content:center;align-items:center;gap:14px;padding-block:22px;font-family:"Archivo Black",sans-serif;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.flow ol{list-style:none;display:flex;justify-content:space-between;align-items:center;max-width:860px;padding-block:13px;white-space:nowrap}
+.flow li{display:contents;font-family:"Archivo Black",sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .flow li:not(:last-child)::after{content:"→";color:var(--acid)}
 /* ===== WORK LAYOUT: wide FITSOM, two compact cards ===== */
-.proj,.proj.feature{display:grid;grid-template-columns:44% minmax(0,1fr)}
-.proj.feature{grid-template-columns:62% minmax(0,1fr)}
+.proj,.proj.feature{display:grid;grid-template-columns:52% minmax(0,1fr)}
+.proj.feature{grid-template-columns:58% minmax(0,1fr)}
 .proj .proj-media,.proj.feature .proj-media{aspect-ratio:auto;min-height:250px;border-bottom:none;border-right:1px solid var(--white)}
-.proj.feature .proj-media{min-height:440px}
+.proj.feature .proj-media{aspect-ratio:16/9;min-height:0;align-self:center}
+.proj.feature .proj-media{border-right:none}
+.proj.feature .proj-body{border-left:1px solid var(--white)}
 .proj .proj-media img{position:absolute;inset:0}
 .proj-body{padding:22px 20px;justify-content:center}
 .proj-body .idx{margin-bottom:0}
@@ -239,20 +241,26 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
   .proj,.proj.feature{display:flex}
   .proj .proj-media,.proj.feature .proj-media{aspect-ratio:16/9;min-height:0;border-right:none;border-bottom:1px solid var(--white)}
   .proj-body{justify-content:flex-start}
+  .proj.feature .proj-body{border-left:none}
 }
 @media(max-width:700px){
   .work{grid-template-columns:1fr}
   .proj.feature{grid-column:auto}
   .proj .proj-media{aspect-ratio:2/1}
-  .proj.feature .proj-media{aspect-ratio:4/3}
+  .proj.feature .proj-media{aspect-ratio:16/10}
   .proj-body,.proj.feature .proj-body{padding:18px 16px}
   .proj.feature h3{font-size:1.8rem}
-  .flow ol{grid-template-columns:1fr 1fr;row-gap:0}
-  .flow li{font-size:12px;padding-block:14px}
-  .flow li:nth-child(2)::after{content:none}
+  .flow ol{padding-block:10px}
+  .flow li{font-size:clamp(8.5px,2.6vw,11px);letter-spacing:0}
 }
 @media(max-width:560px){
   .hero p.lede{font-size:13.5px;line-height:1.65;margin-top:20px}
+}
+/* show whole screenshots */
+.proj .proj-media{background:var(--black)}
+.proj.feature .proj-media img{object-fit:contain;object-position:center}
+@media(min-width:701px){
+  .proj .proj-media img{object-fit:contain;object-position:center}
 }
 </style>
 <script>
@@ -313,7 +321,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 
 <div class="flow">
   <ol class="wrap">
-    <li>Design</li><li>Build</li><li>Launch</li><li>Advertise</li>
+    <li>1. Design</li><li>2. Build</li><li>3. Launch</li><li>4. Advertise</li>
   </ol>
 </div>
 
@@ -327,10 +335,10 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
           <img class="base-img" src="images/fitsom.png" alt="FITSOM — sports nutrition storefront">
         </div>
         <div class="proj-body" data-fade-up data-fd="1">
-          <span class="idx">P—01 / SHIPPED</span>
+          <span class="idx">P—01 / LIVE CLIENT SITE</span>
           <div>
             <h3>FITSOM</h3>
-            <p>Full sports-nutrition storefront — search, packages, WhatsApp checkout and a product hero engineered for gym traffic. Our first live client site.</p>
+            <p>An online store for a sports nutrition brand, with product search, supplement packages and ordering through WhatsApp. Our first live client website.</p>
             <a class="btn-visit" href="https://www.fitsomessentials.com/#home" target="_blank" rel="noopener">Visit FITSOM live ↗</a>
           </div>
         </div>
@@ -340,10 +348,10 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
           <img class="base-img" src="images/spartan.png" alt="Spartan — dark mythic landing page">
         </div>
         <div class="proj-body" data-fade-up data-fd="2">
-          <span class="idx">P—02 / STYLE STUDY</span>
+          <span class="idx">P—02 / CONCEPT PROJECT</span>
           <div>
             <h3>Spartan</h3>
-            <p>Mythic brand site with charter sections, lore navigation and a gold-on-black campaign hero — built to feel carved, not templated.</p>
+            <p>A brand website concept with a dark, gold-accented design, a bold opening banner and clear navigation through the brand’s story.</p>
             <div class="proj-actions"><span class="tag">Landing</span><span class="tag">Dark UI</span><span class="tag">Campaign</span></div>
           </div>
         </div>
@@ -353,10 +361,10 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
           <img class="base-img" src="images/crimson.png" alt="Crimson Nocturne — fragrance product page">
         </div>
         <div class="proj-body" data-fade-up data-fd="3">
-          <span class="idx">P—03 / SHIPPED</span>
+          <span class="idx">P—03 / CONCEPT PROJECT</span>
           <div>
             <h3>Crimson</h3>
-            <p>Nocturne eau de parfum product page — black rose art direction, framed still life and a single ruthless add-to-cart path.</p>
+            <p>A product page concept for a perfume, pairing elegant black rose visuals with a simple, direct path to add to cart.</p>
             <div class="proj-actions"><span class="tag">Product</span><span class="tag">Editorial</span><span class="tag">Shop</span></div>
           </div>
         </div>
