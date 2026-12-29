@@ -175,45 +175,6 @@ footer{padding:56px 0 40px;font-size:11.5px;letter-spacing:.1em;text-transform:u
 .animate-on-scroll{animation-play-state:paused!important;animation:slideIn .7s cubic-bezier(.22,1,.36,1) both}
 .animate-on-scroll.animate{animation-play-state:running!important}
 
-/* ===== LOADER ===== */
-.loader{position:fixed;inset:0;z-index:9999;background:var(--black);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.loader.done{pointer-events:none}
-.loader.exit{background:transparent}
-.loader-bg{position:absolute;inset:0;z-index:0;background:
-  repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.03) 3px 4px),
-  linear-gradient(135deg,#000 0%,#0a0a0a 50%,#000 100%)}
-.loader-grid{position:absolute;inset:0;z-index:0;background-image:
-  linear-gradient(rgba(47,107,255,.12) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(47,107,255,.12) 1px,transparent 1px);
-  background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 75%)}
-.loader-core{position:relative;z-index:2;width:min(520px,88vw);text-align:left}
-.loader-brand{font-family:"Archivo Black",sans-serif;font-size:clamp(3rem,10vw,5.5rem);line-height:.9;letter-spacing:-.04em;text-transform:uppercase;color:var(--white)}
-.loader-brand i{color:var(--blue);font-style:normal}
-.loader-brand sup{color:var(--blue);font-size:.4em;vertical-align:super}
-.loader-tag{margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--acid)}
-.loader-log{margin-top:28px;min-height:88px;font-size:12px;line-height:1.8;color:var(--muted)}
-.loader-log .ok{color:var(--acid)}
-.loader-log .bl{color:var(--blue)}
-.loader-barwrap{margin-top:22px;border:1px solid var(--white);height:22px;position:relative;background:#0a0a0a;overflow:hidden}
-.loader-bar{position:absolute;left:0;top:0;bottom:0;width:0%;background:repeating-linear-gradient(90deg,var(--acid) 0 14px,transparent 14px 18px);will-change:width}
-.loader-pctrow{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-.loader-pctrow .pct{color:var(--acid);font-family:"Archivo Black",sans-serif;font-size:18px;letter-spacing:0}
-.loader-pctrow .st{color:var(--muted)}
-.loader-panels{position:absolute;inset:0;display:flex;z-index:1;pointer-events:none}
-.loader-panels span{flex:1;background:var(--black);transform:scaleY(1);transform-origin:top}
-.loader.exit .loader-bg,.loader.exit .loader-grid{opacity:0;transition:opacity .3s cubic-bezier(.22,1,.36,1)}
-.loader.exit .loader-core{opacity:0;transition:opacity .4s cubic-bezier(.22,1,.36,1)}
-.loader.exit .loader-panels span{animation:panelOut .7s cubic-bezier(.22,1,.36,1) forwards}
-.loader.exit .loader-panels span:nth-child(1){animation-delay:0s;transform-origin:bottom}
-.loader.exit .loader-panels span:nth-child(2){animation-delay:.06s}
-.loader.exit .loader-panels span:nth-child(3){animation-delay:.12s;transform-origin:bottom}
-.loader.exit .loader-panels span:nth-child(4){animation-delay:.18s}
-.loader.exit .loader-panels span:nth-child(5){animation-delay:.24s;transform-origin:bottom}
-.loader.exit .loader-panels span:nth-child(6){animation-delay:.3s}
-.loader.exit .loader-panels span:nth-child(7){animation-delay:.36s;transform-origin:bottom}
-.loader.exit .loader-panels span:nth-child(8){animation-delay:.42s}
-@keyframes panelOut{to{transform:scaleY(0)}}
-body.is-loading{overflow:hidden}
 
 /* ===== REVEALS ===== */
 html.js [data-word-reveal]:not(.wr-split){visibility:hidden}
@@ -248,7 +209,7 @@ html.js .stat[data-stat-pop].stat-in span{transition-delay:calc(var(--stat-d,0s)
 html.js .svc-cat[data-shape-reveal]{position:relative;overflow:hidden}
 html.js .svc-cat[data-shape-reveal]::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--acid);transform:scaleX(0);transform-origin:left}
 html.js .svc-cat[data-shape-reveal].shape-in::after{transform:scaleX(1);transition:transform .9s cubic-bezier(.22,1,.36,1) .15s}
-/* h1 entrance after loader */
+/* h1 entrance */
 html.js .hero h1[data-hero-title]{opacity:0;transform:translateY(40px)}
 html.js .hero h1[data-hero-title].hero-in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
 /* hero supporting reveals */
@@ -284,25 +245,6 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
   html.js .proj-media .scan-overlay,html.js .proj-media .cross-h,html.js .proj-media .cross-v,html.js .proj-media .hv-tag,html.js .proj-media .hv-coord{display:none!important}
   .proj-media:hover img.base-img{transform:none}
 }
-/* ===== ENQUIRY FORM ===== */
-.enq{margin-top:40px;border:1px solid var(--white);padding:clamp(24px,5vw,64px);scroll-margin-top:72px}
-.enq .sec-label{margin-bottom:28px}
-.enq form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.enq label{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.enq .full,.enq-status{grid-column:1/-1}
-.enq input,.enq select,.enq textarea{width:100%;font:500 16px "IBM Plex Mono",monospace;color:var(--white);background:var(--grey);border:1px solid var(--white);border-radius:0;padding:14px;color-scheme:dark}
-.enq textarea{min-height:140px;resize:vertical}
-.enq :focus-visible{outline:2px solid var(--acid);outline-offset:2px}
-.enq button{justify-self:start;cursor:pointer}
-.enq button:disabled{opacity:.6;cursor:wait}
-.enq-status{font-size:13.5px;color:var(--acid)}
-.enq-status:empty{display:none}
-.enq-status.is-error{color:#ff7a7a}
-.enq .enq-hp{position:absolute;left:-9999px}
-@media(max-width:700px){
-  .enq form{grid-template-columns:1fr}
-  .enq button{justify-self:stretch}
-}
 </style>
 <script>
 (function(){
@@ -329,79 +271,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 })();
 </script>
 </head>
-<body class="is-loading">
-<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading RASTER">
-  <div class="loader-bg" aria-hidden="true"></div>
-  <div class="loader-grid" aria-hidden="true"></div>
-  <div class="loader-core">
-    <div class="loader-brand">RASTER<i>.</i><sup>®</sup></div>
-    <div class="loader-tag">[boot] inverted brutalism // code &amp; campaigns</div>
-    <div class="loader-log" id="loaderLog" aria-hidden="true"></div>
-    <div class="loader-barwrap"><div class="loader-bar" id="loaderBar"></div></div>
-    <div class="loader-pctrow"><span class="pct" id="loaderPct">00%</span><span class="st" id="loaderSt">Mounting systems…</span></div>
-  </div>
-  <div class="loader-panels" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
-</div>
-<script>
-(function(){
-  var loader=document.getElementById('loader');
-  if(!loader){document.body.classList.remove('is-loading');return;}
-  var bar=document.getElementById('loaderBar'),pct=document.getElementById('loaderPct'),
-      st=document.getElementById('loaderSt'),log=document.getElementById('loaderLog');
-  var lines=[
-    ['ok','✓ fonts mounted · archivo + plex mono'],
-    ['bl','→ routing · /work /services /channels /numbers /contact'],
-    ['ok','✓ terminal media online'],
-    ['ok','✓ grid system locked @1349'],
-    ['','ready for input_']
-  ];
-  var li=0;
-  function typeLine(){
-    if(li>=lines.length)return;
-    var row=document.createElement('div');
-    row.className=lines[li][0];
-    row.textContent=lines[li][1];
-    log.appendChild(row);
-    li++;
-    if(li<lines.length) setTimeout(typeLine,180);
-  }
-  setTimeout(typeLine,120);
-  var p=0,start=performance.now(),reduceInit=window.matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=reduceInit?2200:3200,exited=false;
-  function tick(now){
-    var t=Math.min(1,(now-start)/DUR);
-    p=Math.floor(t*100);
-    bar.style.width=p+'%';
-    pct.textContent=(p<10?'0':'')+p+'%';
-    if(p>30&&p<60)st.textContent='Compiling type scale…';
-    else if(p>=60&&p<90)st.textContent='Wiring reveals…';
-    else if(p>=90)st.textContent='Handing off to hero…';
-    if(t<1)requestAnimationFrame(tick);
-    else finish();
-  }
-  function finish(){
-    if(exited)return;exited=true;
-    bar.style.width='100%';pct.textContent='100%';st.textContent='System ready';
-    var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-    document.body.classList.remove('is-loading');
-    function teardown(){
-      loader.classList.add('done');
-      loader.remove();
-      var h1=document.querySelector('[data-hero-title]');
-      if(h1)h1.classList.add('hero-in');
-      var hero=document.querySelector('.hero');
-      if(hero)hero.classList.add('hero-in');
-      document.dispatchEvent(new CustomEvent('raster:loaded'));
-    }
-    if(reduce){teardown();return;}
-    loader.classList.add('exit');
-    setTimeout(teardown,1100);
-  }
-  requestAnimationFrame(tick);
-  setTimeout(finish,4500);
-})();
-</script>
+<body>
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="#">RASTER<sup>®</sup></a>
@@ -413,9 +283,9 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 <header class="hero">
   <div class="wrap">
     <div class="terminal terminal-video" aria-hidden="true">
-      <video id="term-video" poster="terminal-poster.png" autoplay muted loop playsinline preload="auto" disablepictureinpicture>
-        <source src="terminal.mp4" type="video/mp4" media="(min-width:701px)">
-        <source src="terminal-mobile.mp4" type="video/mp4" media="(max-width:700px)">
+      <video id="term-video" poster="images/terminal-poster.png" autoplay muted loop playsinline preload="auto" disablepictureinpicture>
+        <source src="images/terminal.mp4" type="video/mp4" media="(min-width:701px)">
+        <source src="images/terminal-mobile.mp4" type="video/mp4" media="(max-width:700px)">
       </video>
     </div>
     <div class="hero-grid">
@@ -467,7 +337,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
     <div class="work">
       <article class="proj feature animate-on-scroll" data-fade-up>
         <div class="proj-media" data-img-reveal>
-          <img class="base-img" src="fitsom.png" alt="FITSOM — sports nutrition storefront">
+          <img class="base-img" src="images/fitsom.png" alt="FITSOM — sports nutrition storefront">
         </div>
         <div class="proj-body" data-fade-up data-fd="1">
           <span class="idx">P—01 / SHIPPED</span>
@@ -480,7 +350,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
       </article>
       <article class="proj animate-on-scroll" data-fade-up data-fd="1">
         <div class="proj-media" data-img-reveal>
-          <img class="base-img" src="spartan.png" alt="Spartan — dark mythic landing page">
+          <img class="base-img" src="images/spartan.png" alt="Spartan — dark mythic landing page">
         </div>
         <div class="proj-body" data-fade-up data-fd="2">
           <span class="idx">P—02 / STYLE STUDY</span>
@@ -493,7 +363,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
       </article>
       <article class="proj animate-on-scroll" style="animation-delay:.06s" data-fade-up data-fd="2">
         <div class="proj-media" data-img-reveal>
-          <img class="base-img" src="crimson.png" alt="Crimson Nocturne — fragrance product page">
+          <img class="base-img" src="images/crimson.png" alt="Crimson Nocturne — fragrance product page">
         </div>
         <div class="proj-body" data-fade-up data-fd="3">
           <span class="idx">P—03 / SHIPPED</span>
@@ -582,37 +452,6 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
         <p>REMOTE · GMT / EST overlap</p>
       </div>
     </div>
-    <div class="enq" id="enquiry">
-      <p class="sec-label" data-label-wipe><span>Project enquiry</span><span>* Required</span></p>
-      <form id="enquiryForm">
-        <label>Name *<input name="name" autocomplete="name" maxlength="100" required></label>
-        <label>Email *<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-        <label class="full">Company name<input name="company_name" autocomplete="organization" maxlength="150"></label>
-        <label>Service *
-          <select name="service_type" required>
-            <option value="">Select a service</option>
-            <option>Website Development</option>
-            <option>Meta Ads Management</option>
-            <option>Both</option>
-            <option>Not Sure Yet</option>
-          </select>
-        </label>
-        <label>Budget (optional)
-          <select name="budget_range">
-            <option value="">Select a budget</option>
-            <option>Under $500</option>
-            <option>$500–$1,500</option>
-            <option>$1,500–$5,000</option>
-            <option>$5,000+</option>
-            <option>Not Sure Yet</option>
-          </select>
-        </label>
-        <label class="full">Project description *<textarea name="project_description" maxlength="3000" required></textarea></label>
-        <label class="enq-hp" aria-hidden="true">Leave empty<input name="hp_field" tabindex="-1" autocomplete="off"></label>
-        <p class="enq-status full" id="enquiryStatus" role="status" aria-live="polite"></p>
-        <button type="submit" class="btn fill" disabled>Send enquiry</button>
-      </form>
-    </div>
   </div>
 </section>
 
@@ -667,9 +506,9 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
   document.addEventListener('DOMContentLoaded',()=>{
     var v=document.getElementById('term-video'); if(!v) return;
     var mq=window.matchMedia('(max-width:700px)');
-    var wantFile=function(){ return mq.matches ? 'terminal-mobile.mp4' : 'terminal.mp4'; };
+    var wantFile=function(){ return mq.matches ? 'images/terminal-mobile.mp4' : 'images/terminal.mp4'; };
     var wantSrc=function(){ return wantFile(); };
-    var wantPoster=function(){ return mq.matches ? 'terminal-poster-mobile.png' : 'terminal-poster.png'; };
+    var wantPoster=function(){ return mq.matches ? 'images/terminal-poster-mobile.png' : 'images/terminal-poster.png'; };
     var kick=function(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); };
     var sync=function(){
       var w=wantFile();
@@ -773,18 +612,12 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
         if(hero)hero.classList.add('hero-in');
         setTimeout(function(){h1.classList.add('wr-in');},140);
       }
-      if(document.getElementById('loader'))document.addEventListener('raster:loaded',show,{once:true});
-      else show();
-      setTimeout(show,4800);
+      requestAnimationFrame(function(){requestAnimationFrame(show);});
     }
-    var hero=document.querySelector('.hero');
-    if(hero && !document.getElementById('loader'))hero.classList.add('hero-in');
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',onReady);
   else onReady();
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="enquiry.js"></script>
 </body>
 </html>
