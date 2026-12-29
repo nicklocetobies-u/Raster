@@ -40,14 +40,6 @@ header.bar .wrap{display:flex;align-items:center;justify-content:space-between;h
 .cta-mini:hover{background:var(--acid);border-color:var(--acid);color:var(--black)}
 .hero{min-height:calc(100svh / var(--z));display:flex;flex-direction:column;justify-content:center;padding:90px 0 64px;border-bottom:1px solid var(--white);position:relative}
 .hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}
-.terminal{border:1px solid var(--white);background:var(--grey);margin-bottom:36px;max-width:640px}
-.term-top{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--white);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.term-body{padding:18px 16px;font-size:13.5px;line-height:1.7;min-height:120px}
-.terminal.terminal-video{border:none;background:transparent;line-height:0}
-.terminal-video video{display:block;width:100%;height:auto;border:none;background:transparent}
-.term-body .p{color:var(--acid)}
-.term-body .c{color:var(--blue)}
-.term-body .cursor{display:inline-block;width:9px;height:15px;background:var(--acid);vertical-align:-2px;animation:caret .9s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
 h1{font-family:"Archivo Black",sans-serif;font-size:clamp(2.8rem,9vw,7.2rem);line-height:.9;letter-spacing:-.04em;text-transform:uppercase;max-width:12ch}
 h1 .bl{color:var(--blue)}
@@ -63,14 +55,6 @@ h1 .out{color:transparent;-webkit-text-stroke:1.5px var(--white)}
 .side-row:last-child{border-bottom:none}
 .side-row b{color:var(--acid);font-weight:700}
 .side-row span{color:var(--muted)}
-.marquee{border-bottom:1px solid var(--white);overflow:hidden;white-space:nowrap;padding:12px 0;background:var(--white);color:var(--black);position:relative}
-.marquee-track{display:inline-flex;align-items:center;gap:26px;animation:marq 30s linear infinite;will-change:transform}
-.marquee-par{display:block;width:100%}
-.mq-btn{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--black);background:var(--white);color:var(--black);padding:9px 18px;font-family:"Archivo Black",sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;line-height:1;transition:background .15s,color .15s}
-.mq-btn img{display:block;width:18px;height:18px;flex:none}
-.mq-btn:hover{background:var(--black);color:var(--white)}
-.mq-btn:hover img{filter:invert(1)}
-@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 section{padding-block:var(--pad);border-bottom:1px solid var(--white)}
 .sec-label{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:44px;border-bottom:1px solid var(--white);padding-bottom:14px;color:var(--blue)}
 h2.big{font-family:"Archivo Black",sans-serif;font-size:clamp(2.2rem,6vw,4.8rem);line-height:.93;letter-spacing:-.035em;text-transform:uppercase;max-width:16ch;margin-bottom:48px}
@@ -213,17 +197,15 @@ html.js .svc-cat[data-shape-reveal].shape-in::after{transform:scaleX(1);transiti
 html.js .hero h1[data-hero-title]{opacity:0;transform:translateY(40px)}
 html.js .hero h1[data-hero-title].hero-in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
 /* hero supporting reveals */
-html.js .hero .lede,html.js .hero .actions,html.js .hero .side-row,html.js .hero .terminal-video{opacity:0;transform:translateY(28px)}
+html.js .hero .lede,html.js .hero .actions,html.js .hero .side-row{opacity:0;transform:translateY(28px)}
 html.js .hero.hero-in .lede{opacity:1;transform:none;transition:opacity .9s .25s cubic-bezier(.22,1,.36,1),transform .95s .25s cubic-bezier(.22,1,.36,1)}
 html.js .hero.hero-in .actions{opacity:1;transform:none;transition:opacity .9s .4s cubic-bezier(.22,1,.36,1),transform .95s .4s cubic-bezier(.22,1,.36,1)}
-html.js .hero.hero-in .terminal-video{opacity:1;transform:none;transition:opacity 1s .1s cubic-bezier(.22,1,.36,1),transform 1.05s .1s cubic-bezier(.22,1,.36,1)}
 html.js .hero.hero-in .side-row{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
 html.js .hero.hero-in .side-row:nth-child(1){transition-delay:.45s}
 html.js .hero.hero-in .side-row:nth-child(2){transition-delay:.53s}
 html.js .hero.hero-in .side-row:nth-child(3){transition-delay:.61s}
 html.js .hero.hero-in .side-row:nth-child(4){transition-delay:.69s}
 html.js .hero.hero-in .side-row:nth-child(5){transition-delay:.77s}
-html.js .hero.hero-in .side-row:nth-child(6){transition-delay:.85s}
 /* generic scroll fade-up for tagged blocks */
 html.js [data-fade-up]{opacity:0;transform:translateY(36px)}
 html.js [data-fade-up].fade-in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
@@ -239,12 +221,16 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 .proj-media .scan-overlay,.proj-media .cross-h,.proj-media .cross-v,.proj-media .hv-tag,.proj-media .hv-coord,.proj-media .scanline{display:none!important}
 
 @media (prefers-reduced-motion:reduce){
-  .term-body .cursor{animation:none;opacity:1}
   .wa-btn{animation:none}
   .status .dot{animation:none}
   html.js .proj-media .scan-overlay,html.js .proj-media .cross-h,html.js .proj-media .cross-v,html.js .proj-media .hv-tag,html.js .proj-media .hv-coord{display:none!important}
   .proj-media:hover img.base-img{transform:none}
 }
+/* hero headline */
+.hero h1{max-width:none}
+.hero h1 .ln{display:block}
+@media(min-width:901px){.hero h1{font-size:clamp(3.4rem,6.6vw,5.8rem)}}
+@media(max-width:560px){.hero h1{font-size:12vw}}
 </style>
 <script>
 (function(){
@@ -282,16 +268,10 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 
 <header class="hero">
   <div class="wrap">
-    <div class="terminal terminal-video" aria-hidden="true">
-      <video id="term-video" poster="images/terminal-poster.png" autoplay muted loop playsinline preload="auto" disablepictureinpicture>
-        <source src="images/terminal.mp4" type="video/mp4" media="(min-width:701px)">
-        <source src="images/terminal-mobile.mp4" type="video/mp4" media="(max-width:700px)">
-      </video>
-    </div>
     <div class="hero-grid">
       <div>
-        <h1 data-hero-title data-word-reveal>Ship <span class="bl">product.</span> <span class="out">Buy</span> attention.</h1>
-        <p class="lede" data-fade-up data-fd="1">RASTER is an inverted-brutalist practice: frontend, backend and fullstack engineering on one side — paid media on Meta, TikTok, Instagram and Google on the other. No middle layers. No soft edges.</p>
+        <h1 data-hero-title data-word-reveal><span class="ln">We build it.</span> <span class="bl ln">We get it</span> <span class="out">seen.</span></h1>
+        <p class="lede" data-fade-up data-fd="1">RASTER builds websites and web apps, then brings customers to them with Meta and Google ads. One team handles everything, from the first line of code to the final campaign.</p>
         <div class="actions" data-fade-up data-fd="2">
           <a class="btn fill" href="#contact">Deploy with us</a>
           <a class="btn" href="#work">Visit work</a>
@@ -300,35 +280,13 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
       <aside class="hero-side" aria-label="Capability matrix">
         <div class="side-row"><span>01 Frontend</span><b>ONLINE</b></div>
         <div class="side-row"><span>02 Backend</span><b>ONLINE</b></div>
-        <div class="side-row"><span>03 Fullstack</span><b>ONLINE</b></div>
-        <div class="side-row"><span>04 Meta / IG</span><b>BUYING</b></div>
-        <div class="side-row"><span>05 TikTok</span><b>BUYING</b></div>
-        <div class="side-row"><span>06 Google / YT</span><b>BUYING</b></div>
+        <div class="side-row"><span>03 Full stack</span><b>ONLINE</b></div>
+        <div class="side-row"><span>04 Meta Ads</span><b>BUYING</b></div>
+        <div class="side-row"><span>05 Google Ads</span><b>BUYING</b></div>
       </aside>
     </div>
   </div>
 </header>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-par">
-  <div class="marquee-track">
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/react.svg?color=%23000000" alt="">Frontend</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/nodedotjs.svg?color=%23000000" alt="">Backend</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/nextdotjs.svg?color=%23000000" alt="">Fullstack</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/meta.svg?color=%23000000" alt="">Meta Ads</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/tiktok.svg?color=%23000000" alt="">TikTok Ads</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/instagram.svg?color=%23000000" alt="">Instagram Ads</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/googleads.svg?color=%23000000" alt="">Google Ads</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/react.svg?color=%23000000" alt="">Frontend</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/nodedotjs.svg?color=%23000000" alt="">Backend</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/nextdotjs.svg?color=%23000000" alt="">Fullstack</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/meta.svg?color=%23000000" alt="">Meta Ads</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/tiktok.svg?color=%23000000" alt="">TikTok Ads</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/instagram.svg?color=%23000000" alt="">Instagram Ads</span>
-    <span class="mq-btn"><img src="https://api.iconify.design/simple-icons/googleads.svg?color=%23000000" alt="">Google Ads</span>
-  </div>
-  </div>
-</div>
 
 <section id="work">
   <div class="wrap">
@@ -502,31 +460,6 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
       es.forEach(function(e){e.target.classList.toggle('is-lit',e.isIntersecting);});
     },{threshold:0,rootMargin:'0px 0px -10% 0px'});
     document.querySelectorAll('.proj').forEach(function(el){litIO.observe(el);});
-  });
-  document.addEventListener('DOMContentLoaded',()=>{
-    var v=document.getElementById('term-video'); if(!v) return;
-    var mq=window.matchMedia('(max-width:700px)');
-    var wantFile=function(){ return mq.matches ? 'images/terminal-mobile.mp4' : 'images/terminal.mp4'; };
-    var wantSrc=function(){ return wantFile(); };
-    var wantPoster=function(){ return mq.matches ? 'images/terminal-poster-mobile.png' : 'images/terminal-poster.png'; };
-    var kick=function(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); };
-    var sync=function(){
-      var w=wantFile();
-      var cur=v.currentSrc || v.getAttribute('src') || '';
-      v.setAttribute('poster', wantPoster());
-      if(cur.indexOf(w)===-1){
-        v.setAttribute('src', wantSrc());
-        v.load();
-      }
-      kick();
-    };
-    sync();
-    if(mq.addEventListener) mq.addEventListener('change',sync); else if(mq.addListener) mq.addListener(sync);
-    ['loadedmetadata','loadeddata','canplay','play','waiting','stalled'].forEach(function(ev){ v.addEventListener(ev,kick); });
-    document.addEventListener('visibilitychange',function(){ if(!document.hidden) kick(); });
-    ['pointerdown','keydown','touchstart','wheel'].forEach(function(ev){ document.addEventListener(ev,kick,{once:true,passive:true}); });
-    window.addEventListener('focus',kick);
-    setTimeout(kick,500); setTimeout(kick,1500); setTimeout(kick,3000);
   });
 })();
 </script>
