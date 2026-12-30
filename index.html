@@ -249,6 +249,22 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 @media(max-width:560px){
   .hero p.lede{font-size:13.5px;line-height:1.65;margin-top:20px}
 }
+/* compact Work heading */
+#work{padding-block:clamp(32px,4vw,52px)}
+#work .sec-label{margin-bottom:22px}
+#work h2.big{font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.05;max-width:none;margin-bottom:22px}
+.proj.feature h3{font-size:1.8rem}
+.feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:14px;font-size:12px}
+.feats li::before{content:"✓ ";color:var(--acid)}
+@media(min-width:1101px){
+  .proj:not(.feature){display:grid;grid-template-columns:52% minmax(0,1fr)}
+  .proj:not(.feature) .proj-media{display:flex;flex-direction:column;justify-content:center;border-bottom:none;border-right:1px solid var(--white)}
+  .proj:not(.feature) .proj-body{justify-content:center;padding:20px 16px}
+  .proj:not(.feature) .proj-body p{flex:none}
+  /* soft blurred copy of the screenshot fills spare space instead of black */
+  .proj .proj-media::before{content:"";position:absolute;inset:-24px;z-index:-1;background:var(--shot) center/cover;filter:blur(18px) brightness(.6)}
+  .proj.feature .proj-media{display:flex;flex-direction:column;justify-content:center}
+}
 </style>
 <script>
 (function(){
@@ -315,43 +331,44 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 <section id="work">
   <div class="wrap">
     <div class="sec-label" data-label-wipe><span>[01] Selected work</span><span>Live site and design concepts</span></div>
-    <h2 class="big" data-word-reveal>Websites designed around your business.</h2>
+    <h2 class="big" data-word-reveal>Our recent work</h2>
     <div class="work">
       <article class="proj feature animate-on-scroll" data-fade-up>
-        <div class="proj-media" data-img-reveal>
+        <div class="proj-media" data-img-reveal style="--shot:url('images/fitsom.png')">
           <img class="base-img" src="images/fitsom.png" alt="FITSOM — online supplement store">
         </div>
         <div class="proj-body" data-fade-up data-fd="1">
           <span class="idx">P—01 / LIVE CLIENT SITE</span>
           <div>
             <h3>FITSOM</h3>
-            <p>An online supplement store offering vitamins, minerals, collagen and more, plus sports nutrition such as creatine and whey. Includes product search, packages and ordering through WhatsApp. Our first live client website.</p>
+            <p>A complete e-commerce website for a supplement store: a polished, easy-to-use storefront backed by a full system that only the owner can access. Our first live client project.</p>
+            <ul class="feats"><li>Private admin panel</li><li>Add, edit and delete products</li><li>Order tracking</li><li>Stock management</li><li>User number tracking</li><li>Full owner control</li></ul>
             <a class="btn-visit" href="https://www.fitsomessentials.com/#home" target="_blank" rel="noopener">Visit FITSOM live ↗</a>
           </div>
         </div>
       </article>
       <article class="proj animate-on-scroll" data-fade-up data-fd="1">
-        <div class="proj-media" data-img-reveal>
+        <div class="proj-media" data-img-reveal style="--shot:url('images/spartan.png')">
           <img class="base-img" src="images/spartan.png" alt="Spartan — dark mythic landing page">
         </div>
         <div class="proj-body" data-fade-up data-fd="2">
           <span class="idx">P—02 / DESIGN CONCEPT</span>
           <div>
             <h3>Spartan</h3>
-            <p>A landing page design with a dark, gold-accented style, a bold opening section and clear navigation through the brand’s story.</p>
+            <p>A cinematic landing page design in black and gold, built around a powerful opening and a clear brand story that draws visitors in.</p>
             <div class="proj-actions"><span class="tag">Landing</span><span class="tag">Dark UI</span><span class="tag">Campaign</span></div>
           </div>
         </div>
       </article>
       <article class="proj animate-on-scroll" style="animation-delay:.06s" data-fade-up data-fd="2">
-        <div class="proj-media" data-img-reveal>
+        <div class="proj-media" data-img-reveal style="--shot:url('images/crimson.png')">
           <img class="base-img" src="images/crimson.png" alt="Crimson Nocturne — fragrance product page">
         </div>
         <div class="proj-body" data-fade-up data-fd="3">
           <span class="idx">P—03 / DESIGN CONCEPT</span>
           <div>
             <h3>Crimson</h3>
-            <p>A perfume website design with elegant black rose visuals and a simple, direct path from product to cart.</p>
+            <p>An elegant perfume website design where black rose visuals set the mood and lead the eye from the fragrance to the cart.</p>
             <div class="proj-actions"><span class="tag">Product</span><span class="tag">Editorial</span><span class="tag">Shop</span></div>
           </div>
         </div>
