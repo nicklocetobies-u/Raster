@@ -269,21 +269,17 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 .work-cta p{font-size:14px;font-weight:700}
 .work-cta .btn{background:var(--acid);border-color:var(--acid);color:var(--black)}
 .work-cta .btn:hover{background:var(--black);color:var(--acid)}
-/* phones: tall FITSOM image, two concepts side by side */
+/* phones: full-width cards; only FITSOM gets the taller frame */
 @media(max-width:700px){
-  .work{grid-template-columns:repeat(2,minmax(0,1fr))}
   .proj.feature{grid-column:1/-1}
-  .proj .proj-media,.proj.feature .proj-media{position:relative;aspect-ratio:4/3}
-  .proj.feature .proj-media{aspect-ratio:3/2}
-  .proj .proj-media img,.proj.feature .proj-media img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:top center}
-  .proj:not(.feature) .proj-body{padding:12px 10px}
-  .proj:not(.feature) .idx{font-size:9px;letter-spacing:.08em}
-  .proj:not(.feature) h3{font-size:1rem;margin:10px 0 6px}
-  .proj:not(.feature) p{font-size:11.5px;line-height:1.55}
-  .proj:not(.feature) .proj-actions{display:none}
+  .proj.feature .proj-media{position:relative;aspect-ratio:3/2}
+  .proj.feature .proj-media img{position:absolute;inset:0;height:100%;max-height:none;object-fit:cover;object-position:top center}
   .feats{grid-template-columns:1fr;gap:0;font-size:12.5px}
   .feats li{display:flex;gap:10px;padding:8px 0;border-top:1px solid #333}
-  .work-cta .btn{width:100%;justify-content:center;text-align:center}
+  .work-cta .btn{width:100%;text-align:center}
+  #work .sec-label{flex-wrap:nowrap;gap:10px;white-space:nowrap;font-size:clamp(8px,2.6vw,11px);letter-spacing:.04em}
+  /* phones: show screenshots immediately, without waiting for the reveal animation */
+  #work .proj-media[data-img-reveal]>img{clip-path:none}
 }
 </style>
 <script>
@@ -375,7 +371,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
           <span class="idx">P—02 / DESIGN CONCEPT</span>
           <div>
             <h3>Spartan</h3>
-            <p>A cinematic black and gold landing page design with a clear brand story.</p>
+            <p>A cinematic landing page design in black and gold, built around a powerful opening and a clear brand story that draws visitors in.</p>
             <div class="proj-actions"><span class="tag">Landing</span><span class="tag">Dark UI</span><span class="tag">Campaign</span></div>
           </div>
         </div>
@@ -388,7 +384,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
           <span class="idx">P—03 / DESIGN CONCEPT</span>
           <div>
             <h3>Crimson</h3>
-            <p>An elegant perfume website design, where black roses lead the eye to the cart.</p>
+            <p>An elegant perfume website design where black rose visuals set the mood and lead the eye from the fragrance to the cart.</p>
             <div class="proj-actions"><span class="tag">Product</span><span class="tag">Editorial</span><span class="tag">Shop</span></div>
           </div>
         </div>
