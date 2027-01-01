@@ -10,7 +10,7 @@
   if (!form) return;
   const button = form.querySelector('button[type="submit"]');
   const status = document.getElementById('enquiryStatus');
-  const fallback = 'Please email yaxyewd@gmail.com or use our WhatsApp button. Your details are still in the form.';
+  const fallback = 'Please check your connection and try again. Your details are still in the form.';
   let client = null;
 
   function show(message, isError) {
@@ -51,6 +51,11 @@
       return show('Please fill in all the fields.', true);
     }
 
+    const digits = row.phone.replace(/\D/g, '').length;
+    if (digits < 7 || digits > 15) {
+      return show('Please enter a valid WhatsApp number.', true);
+    }
+
     button.disabled = true;
     button.textContent = 'Sending…';
     show('', false);
@@ -61,7 +66,7 @@
       const { error } = await db.from('project_enquiries').insert(row);
       if (error) throw error;
       form.reset();
-      show('Thanks, we have received your request.', false);
+      show('Thank you. We’ve received your project request and will be in touch soon by email or WhatsApp.', false);
     } catch (error) {
       console.error('Enquiry failed:', error.code || '', error.message);
       show('Your request was not sent. ' + fallback, true);

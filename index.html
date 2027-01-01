@@ -113,7 +113,7 @@ h2.big{font-family:"Archivo Black",sans-serif;font-size:clamp(2.2rem,6vw,4.8rem)
 .wa-btn:hover{background:var(--black);color:var(--acid);box-shadow:3px 3px 0 var(--white);transform:translate(2px,2px)}
 @keyframes waPulse{0%,100%{box-shadow:7px 7px 0 var(--black)}50%{box-shadow:7px 7px 0 var(--white)}}
 footer{padding:56px 0 40px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-top:1px solid #333}
-.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:36px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(2,1fr);gap:36px}
 .foot-brand .logo{display:inline-block;margin-bottom:14px;color:var(--white)}
 .foot-brand p{line-height:1.8;max-width:30ch}
 .status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--grey);border:1px solid #333;padding:7px 12px;font-size:10.5px;color:#bdbdbd}
@@ -312,6 +312,16 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 #enquiryStatus:empty{display:none}
 #enquiryStatus.is-error{color:#ff8a80}
 @media(max-width:700px){#enquiryForm{grid-template-columns:1fr;padding:18px;gap:16px}}
+#contact{padding-block:clamp(48px,6vw,80px)}
+#contact .sec-label,#contact h2.big{margin-bottom:28px}
+#contact h2.big{font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.05}
+.contact-links{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact-links a{display:flex;align-items:center;gap:14px;min-width:0;padding:20px;border:1px solid var(--white);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.contact-links a:hover,.contact-links a:focus-visible{border-color:var(--acid);color:var(--acid)}
+.contact-links svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.contact-links small{display:block;margin-top:4px;font-size:10px;font-weight:400;color:var(--muted)}
+#enquiryStatus:not(:empty):not(.is-error){border:1px solid var(--acid);padding:14px;line-height:1.6}
+@media(max-width:700px){.contact-links{gap:10px}.contact-links a{padding:14px 10px;gap:10px;font-size:11px}}
 </style>
 <script>
 (function(){
@@ -342,7 +352,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="#">RASTER<sup>®</sup></a>
-    <nav class="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#enquiry">Contact</a></nav>
+    <nav class="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
     <a class="cta-mini" href="#services">Services</a>
   </div>
 </header>
@@ -466,7 +476,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
     <form id="enquiryForm" method="post">
 <label><span>Your name</span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
 <label><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
-<label><span>WhatsApp number</span><input name="phone" type="tel" autocomplete="tel" maxlength="30" pattern="[+0-9 \(\)\-]{7,30}" title="Enter your WhatsApp number with country code" placeholder="With country code" required></label>
+<label><span>WhatsApp number</span><input name="phone" type="tel" autocomplete="tel" maxlength="30" pattern="[ \(]*\+?(?:[ \(\)\-]*[0-9]){7,15}[ \(\)\-]*" title="Enter your WhatsApp number with country code" placeholder="With country code" required></label>
 <label><span>Business name</span><input name="company_name" type="text" autocomplete="organization" maxlength="150" required></label>
 <label><span>What do you need?</span><select name="service_type" required><option value="">Choose a service</option><option>Website</option><option>AI assistant</option><option>Meta ads (Facebook &amp; Instagram)</option><option>Google ads</option><option>Ad videos</option><option>Not sure yet</option></select></label>
 <label><span>Budget in USD</span><select name="budget_range" required><option value="">Choose a budget</option><option>$300 – $500</option><option>$500 – $1,000</option><option>$1,000 – $2,500</option><option>$2,500 – $5,000</option><option>$5,000+</option><option>Not sure yet</option></select></label>
@@ -478,34 +488,40 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
   </div>
 </section>
 
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-label" data-label-wipe><span>[04] Contact</span><span>Email and WhatsApp</span></div>
+    <h2 class="big">Get in touch</h2>
+    <!-- PLACEHOLDERS: replace both href values and remove "Coming soon" -->
+    <div class="contact-links">
+      <a href="mailto:hello@example.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>Email<small>Coming soon</small></span></a>
+      <a href="https://wa.me/0000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.700zM9 8c-1 4 3 8 7 7l.3-1.700-2.300-1-1 1c-1.500-.600-2.500-1.600-3.100-3.100l1-1-1-2.300z"/></svg><span>WhatsApp<small>Coming soon</small></span></a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap foot">
     <div class="foot-brand">
       <a class="logo" href="#">RASTER<sup>®</sup></a>
-      <p>Code and campaigns, one squad. Remote — GMT / EST overlap.</p>
+      <p>We build websites and AI assistants, run ads and make ad videos. We work remotely.</p>
       <div class="status"><span class="dot"></span>All systems normal</div>
       <div class="socials">
-        <a href="https://wa.me/252636111002" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="https://api.iconify.design/simple-icons/whatsapp.svg?color=%23ffffff" alt=""></a>
+        <a href="https://wa.me/0000000000" target="_blank" rel="noopener" aria-label="WhatsApp (coming soon)"><img src="https://api.iconify.design/simple-icons/whatsapp.svg?color=%23ffffff" alt=""></a>
       </div>
     </div>
     <div class="foot-col">
-      <h4>Build</h4>
+      <h4>Web &amp; AI</h4>
       <a href="#services">Frontend</a>
       <a href="#services">Backend</a>
       <a href="#services">Fullstack</a>
       <a href="#services">AI assistant</a>
     </div>
     <div class="foot-col">
-      <h4>Advertising</h4>
-      <a href="#services">Facebook (Meta)</a>
-      <a href="#services">Instagram</a>
-      <a href="#services">Google</a>
-    </div>
-    <div class="foot-col">
-      <h4>Studio</h4>
-      <a href="#work">Selected work</a>
-      <a href="mailto:yaxyewd@gmail.com">yaxyewd@gmail.com</a>
-      <a href="https://wa.me/252636111002" target="_blank" rel="noopener">WhatsApp</a>
+      <h4>Ads &amp; video</h4>
+      <a href="#services">Meta ads (Facebook &amp; Instagram)</a>
+      <a href="#services">Google ads</a>
+      <a href="#services">Ad videos</a>
     </div>
   </div>
 </footer>
