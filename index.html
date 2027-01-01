@@ -295,6 +295,23 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 #services .svc-cat h3{grid-row:2;grid-column:1/-1}
 #services .svc-cat .cat-note{grid-row:1;grid-column:2}}
 @media(max-width:700px){#services .sec-label{flex-wrap:nowrap;gap:10px;white-space:nowrap;font-size:clamp(8px,2.6vw,11px);letter-spacing:.04em}}
+/* enquiry form */
+#enquiry{padding-block:clamp(40px,5vw,64px)}
+#enquiry .sec-label{margin-bottom:28px}
+#enquiry h2.big{font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.05;max-width:none;margin-bottom:28px;text-wrap:balance}
+#enquiryForm{display:grid;grid-template-columns:1fr 1fr;gap:18px;border:1px solid var(--white);padding:28px}
+#enquiryForm label{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#enquiryForm .full{grid-column:1/-1}
+#enquiryForm input,#enquiryForm select,#enquiryForm textarea{box-sizing:border-box;width:100%;min-height:48px;padding:12px;background:var(--grey);color:var(--white);border:1px solid #555;border-radius:0;font-family:"IBM Plex Mono",monospace;font-size:16px}
+#enquiryForm textarea{resize:vertical}
+#enquiryForm :focus-visible{outline:2px solid var(--acid);outline-offset:1px}
+#enquiryForm button{min-height:52px;background:var(--acid);color:var(--black);border:0;font-family:"Archivo Black",sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
+#enquiryForm button:disabled{opacity:.6;cursor:default}
+#enquiryForm .hp{position:absolute;left:-9999px;width:1px}
+#enquiryStatus{margin:0;font-size:13px;color:var(--acid)}
+#enquiryStatus:empty{display:none}
+#enquiryStatus.is-error{color:#ff8a80}
+@media(max-width:700px){#enquiryForm{grid-template-columns:1fr;padding:18px;gap:16px}}
 </style>
 <script>
 (function(){
@@ -325,7 +342,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="#">RASTER<sup>®</sup></a>
-    <nav class="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+    <nav class="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#enquiry">Contact</a></nav>
     <a class="cta-mini" href="#services">Services</a>
   </div>
 </header>
@@ -337,7 +354,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
         <h1 data-hero-title data-word-reveal><span class="ln">We build it.</span> <span class="bl ln">We get it</span> <span class="out">seen.</span></h1>
         <p class="lede" data-fade-up data-fd="1">RASTER builds websites and web apps, then brings customers to them with Meta and Google ads. One team handles everything, from the first line of code to the final campaign.</p>
         <div class="actions" data-fade-up data-fd="2">
-          <a class="btn fill" href="#contact">Deploy with us</a>
+          <a class="btn fill" href="#enquiry">Deploy with us</a>
           <a class="btn" href="#work">Visit work</a>
         </div>
       </div>
@@ -404,7 +421,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
         </div>
       </article>
     </div>
-    <div class="work-cta"><p>Want a website like this for your business?</p><a class="btn" href="#contact">Start your project →</a></div>
+    <div class="work-cta"><p>Want a website like this for your business?</p><a class="btn" href="#enquiry">Start your project →</a></div>
   </div>
 </section>
 
@@ -442,21 +459,22 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
   </div>
 </section>
 
-<section id="contact">
+<section id="enquiry">
   <div class="wrap">
-    <div class="cta animate-on-scroll">
-      <div class="cta-copy">
-        <p class="sec-label" style="margin-bottom:24px" data-label-wipe>[03] Handshake</p>
-        <h2 class="big" data-word-reveal>Give us the <span style="color:var(--blue)">null</span> state.</h2>
-        <p>Empty product, stuck growth, or both — we fill it. Structured reply in two business days.</p>
-      </div>
-      <div class="cta-side">
-        <p>New business desk — no decks, just a plan.</p>
-        <a class="phone" href="mailto:yaxyewd@gmail.com">yaxyewd@gmail.com</a>
-        <a class="wa-btn" href="https://wa.me/252658143756" target="_blank" rel="noopener">WhatsApp us ↗<small>Tap to chat · replies within a day</small></a>
-        <p>REMOTE · GMT / EST overlap</p>
-      </div>
-    </div>
+    <div class="sec-label" data-label-wipe><span>[03] Start a project</span><span>Request a project</span></div>
+    <h2 class="big">Tell us about your project</h2>
+    <form id="enquiryForm" method="post">
+<label><span>Your name</span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+<label><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<label><span>WhatsApp number</span><input name="phone" type="tel" autocomplete="tel" maxlength="30" pattern="[+0-9 \(\)\-]{7,30}" title="Enter your WhatsApp number with country code" placeholder="With country code" required></label>
+<label><span>Business name</span><input name="company_name" type="text" autocomplete="organization" maxlength="150" required></label>
+<label><span>What do you need?</span><select name="service_type" required><option value="">Choose a service</option><option>Website</option><option>AI assistant</option><option>Meta ads (Facebook &amp; Instagram)</option><option>Google ads</option><option>Ad videos</option><option>Not sure yet</option></select></label>
+<label><span>Budget in USD</span><select name="budget_range" required><option value="">Choose a budget</option><option>$300 – $500</option><option>$500 – $1,000</option><option>$1,000 – $2,500</option><option>$2,500 – $5,000</option><option>$5,000+</option><option>Not sure yet</option></select></label>
+<label class="full"><span>Project details</span><textarea name="project_description" rows="4" maxlength="2000" placeholder="What does your business do, and what would you like help with?" required></textarea></label>
+<input class="hp" type="text" name="hp_field" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="full" type="submit" disabled>Send my project request</button>
+<p id="enquiryStatus" class="full" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -486,7 +504,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
     <div class="foot-col">
       <h4>Studio</h4>
       <a href="#work">Selected work</a>
-      <a href="#contact">Contact</a>
+      <a href="mailto:yaxyewd@gmail.com">yaxyewd@gmail.com</a>
       <a href="https://wa.me/252636111002" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
@@ -589,5 +607,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
   else onReady();
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="enquiry.js"></script>
 </body>
 </html>

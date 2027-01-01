@@ -10,7 +10,7 @@
   if (!form) return;
   const button = form.querySelector('button[type="submit"]');
   const status = document.getElementById('enquiryStatus');
-  const fallback = 'Please email yaxyewd@gmail.com or use the WhatsApp button above. Your details are still in the form.';
+  const fallback = 'Please email yaxyewd@gmail.com or use our WhatsApp button. Your details are still in the form.';
   let client = null;
 
   function show(message, isError) {
@@ -35,19 +35,20 @@
 
     const data = new FormData(form);
     const value = (key) => String(data.get(key) || '').trim();
-    if (value('hp_field')) return show('Your enquiry was not sent. ' + fallback, true);
+    if (value('hp_field')) return show('Your request was not sent. ' + fallback, true);
 
-    // Only the six columns the anon role may insert
+    // Only the seven columns the anon role may insert
     const row = {
       name: value('name'),
       email: value('email'),
-      company_name: value('company_name') || null,
+      phone: value('phone'),
+      company_name: value('company_name'),
       service_type: value('service_type'),
       project_description: value('project_description'),
-      budget_range: value('budget_range') || null
+      budget_range: value('budget_range')
     };
-    if (!row.name || !row.email || !row.service_type || !row.project_description) {
-      return show('Please fill in all required fields.', true);
+    if (Object.values(row).some((v) => !v)) {
+      return show('Please fill in all the fields.', true);
     }
 
     button.disabled = true;
@@ -60,13 +61,13 @@
       const { error } = await db.from('project_enquiries').insert(row);
       if (error) throw error;
       form.reset();
-      show('Enquiry received. Structured reply in two business days.', false);
+      show('Thanks, we have received your request.', false);
     } catch (error) {
       console.error('Enquiry failed:', error.code || '', error.message);
-      show('Your enquiry was not sent. ' + fallback, true);
+      show('Your request was not sent. ' + fallback, true);
     } finally {
       button.disabled = false;
-      button.textContent = 'Send enquiry';
+      button.textContent = 'Send my project request';
     }
   });
 
