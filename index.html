@@ -281,6 +281,20 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
   /* phones: show screenshots immediately, without waiting for the reveal animation */
   #work .proj-media[data-img-reveal]>img{clip-path:none}
 }
+/* services: heading and spacing match work */
+#services{padding-block:clamp(40px,5vw,64px)}
+#services .sec-label{margin-bottom:28px}
+#services h2.big{text-wrap:balance;font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.05;max-width:none;margin-bottom:28px}
+#services .cell{min-height:0;padding:28px 22px}
+#services .cell h3{margin:26px 0 10px;font-size:1.35rem}
+#services .svc-group + .svc-group{margin-top:44px}
+/* group headers: same layout for both, title gets its own row on phones */
+#services .svc-cat{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 16px}
+#services .svc-cat h3{text-align:center;text-wrap:balance}
+@media(max-width:700px){#services .svc-cat{grid-template-columns:1fr auto;padding:18px}
+#services .svc-cat h3{grid-row:2;grid-column:1/-1}
+#services .svc-cat .cat-note{grid-row:1;grid-column:2}}
+@media(max-width:700px){#services .sec-label{flex-wrap:nowrap;gap:10px;white-space:nowrap;font-size:clamp(8px,2.6vw,11px);letter-spacing:.04em}}
 </style>
 <script>
 (function(){
@@ -311,7 +325,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="#">RASTER<sup>®</sup></a>
-    <nav class="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#channels">Media</a><a href="#numbers">Stats</a><a href="#contact">Contact</a></nav>
+    <nav class="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
     <a class="cta-mini" href="#services">Services</a>
   </div>
 </header>
@@ -396,8 +410,8 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
 
 <section id="services">
   <div class="wrap">
-    <div class="sec-label" data-label-wipe><span>[02] Service matrix</span><span>Built and bought</span></div>
-    <h2 class="big" data-word-reveal>Hard borders. Harder delivery.</h2>
+    <div class="sec-label" data-label-wipe><span>[02] What we do</span><span>Build and advertise</span></div>
+    <h2 class="big" data-word-reveal>Our services</h2>
 
     <div class="svc-group">
       <div class="svc-cat" data-shape-reveal>
@@ -406,49 +420,24 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
         <span class="cat-note">04 services</span>
       </div>
       <div class="svc">
-        <article class="cell animate-on-scroll"><span class="idx">A—01 / DEV</span><div><h3>Frontend</h3><p>Systems-first interfaces in React/Next — accessible, fast, and hostile to decorative bloat.</p><div class="tags"><span class="tag">React</span><span class="tag">Design tokens</span></div></div></article>
-        <article class="cell animate-on-scroll" style="animation-delay:.06s"><span class="idx">A—02 / DEV</span><div><h3>Backend</h3><p>APIs, data models and infra with contracts you can read at 2am without crying.</p><div class="tags"><span class="tag">Node</span><span class="tag">Postgres</span></div></div></article>
-        <article class="cell animate-on-scroll" style="animation-delay:.12s"><span class="idx">A—03 / DEV</span><div><h3>Fullstack</h3><p>Zero-to-one products and rebuilds owned end-to-end — one thread, one accountable squad.</p><div class="tags"><span class="tag">MVP</span><span class="tag">Scale</span></div></div></article>
-        <article class="cell animate-on-scroll" style="animation-delay:.18s"><span class="idx">A—04 / AI</span><div><h3>AI configuration</h3><p>An LLM wired into your site that answers, routes and does what it is asked — inside the product, not in a demo.</p><div class="tags"><span class="tag">LLM</span><span class="tag">Agents</span></div></div></article>
+        <article class="cell animate-on-scroll"><span class="idx">A—01 / DEV</span><div><h3>Frontend</h3><p>Your business deserves a great first impression. Pick the style you love, and we turn it into a user-friendly site that looks sharp on phones and computers.</p><div class="tags"><span class="tag">UI/UX</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div></article>
+        <article class="cell animate-on-scroll" style="animation-delay:.06s"><span class="idx">A—02 / DEV</span><div><h3>Backend</h3><p>The engine behind your site. It can handle bookings, enquiries, user logins and customer records, with an admin page where you manage it all.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">PostgreSQL</span></div></div></article>
+        <article class="cell animate-on-scroll" style="animation-delay:.12s"><span class="idx">A—03 / DEV</span><div><h3>Fullstack</h3><p>Your whole website, front to back, from first idea to launch. Company site, booking system, portfolio or online shop, we shape it around how your business works.</p><div class="tags"><span class="tag">Business</span><span class="tag">Booking</span><span class="tag">Portfolio</span><span class="tag">Dashboard</span></div></div></article>
+        <article class="cell animate-on-scroll" style="animation-delay:.18s"><span class="idx">A—04 / AI</span><div><h3>AI assistant</h3><p>A chat helper on your website that answers customers’ common questions using information about your business, day or night.</p><div class="tags"><span class="tag">AI chat</span><span class="tag">Customer help</span></div></div></article>
       </div>
     </div>
 
     <div class="svc-group">
       <div class="svc-cat" data-shape-reveal>
-        <span class="cat-idx">B / Buy</span>
-        <h3>Paid ads</h3>
-        <span class="cat-note">04 platforms</span>
+        <span class="cat-idx">B / Ads</span>
+        <h3>Advertising &amp; video</h3>
+        <span class="cat-note">03 services</span>
       </div>
       <div class="svc">
-        <article class="cell animate-on-scroll"><span class="idx">B—01 / ADS</span><div><h3>Facebook (Meta)</h3><p>Meta Ads Manager buying with creative sprints, retargeting and catalog pressure on a fixed weekly cadence.</p><div class="tags"><span class="tag">Meta</span><span class="tag">Retargeting</span></div></div></article>
-        <article class="cell animate-on-scroll" style="animation-delay:.06s"><span class="idx">B—02 / ADS</span><div><h3>TikTok</h3><p>Spark ads and whitelisted creators — native formats, ruthless hook testing.</p><div class="tags"><span class="tag">Spark</span><span class="tag">UGC</span></div></div></article>
-        <article class="cell animate-on-scroll" style="animation-delay:.12s"><span class="idx">B—03 / ADS</span><div><h3>Instagram</h3><p>Reels-first buying with shopping tags in the thumb path and creator whitelists that scale.</p><div class="tags"><span class="tag">Reels</span><span class="tag">Creators</span></div></div></article>
-        <article class="cell animate-on-scroll" style="animation-delay:.18s"><span class="idx">B—04 / ADS</span><div><h3>Google</h3><p>Search, PMax, YouTube — capture intent the moment it appears.</p><div class="tags"><span class="tag">Google</span><span class="tag">PMax</span></div></div></article>
+        <article class="cell animate-on-scroll"><span class="idx">B—01 / ADS</span><div><h3>Meta ads</h3><p>Reach people on Facebook and Instagram. We can advertise the website we built for you, or your business, products, services and events.</p><div class="tags"><span class="tag">Facebook</span><span class="tag">Instagram</span><span class="tag">Targeting</span></div></div></article>
+        <article class="cell animate-on-scroll" style="animation-delay:.06s"><span class="idx">B—02 / ADS</span><div><h3>Google ads</h3><p>Show up when people search for what you offer, and reach viewers on YouTube. We can promote any business, whether or not we built your website.</p><div class="tags"><span class="tag">Search</span><span class="tag">YouTube</span></div></div></article>
+        <article class="cell animate-on-scroll" style="animation-delay:.12s"><span class="idx">B—03 / VIDEO</span><div><h3>Ad videos</h3><p>We create and edit videos for your adverts, shaped around your message and ready to run on social media and YouTube.</p><div class="tags"><span class="tag">Video creation</span><span class="tag">Editing</span><span class="tag">Short-form</span></div></div></article>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="channels">
-  <div class="wrap">
-    <div class="sec-label" data-label-wipe><span>[03] Channels online</span><span>Budget exits here</span></div>
-    <div class="chans">
-      <div class="ch hot" data-stamp>META<small>Facebook Ads</small></div>
-      <div class="ch" data-stamp style="transition-delay:.05s">TIKTOK<small>Spark</small></div>
-      <div class="ch" data-stamp style="transition-delay:.1s">INSTAGRAM<small>Reels</small></div>
-      <div class="ch hot" data-stamp style="transition-delay:.15s">GOOGLE<small>Search + PMax</small></div>
-    </div>
-  </div>
-</section>
-
-<section id="numbers">
-  <div class="wrap">
-    <div class="sec-label" data-label-wipe><span>[04] Telemetry</span><span>Readouts only</span></div>
-    <div class="stats">
-      <div class="stat" data-stat-pop><b>6/24</b><span>Active days</span></div>
-      <div class="stat" data-stat-pop style="--stat-d:.08s"><b>01</b><span>Specialized TEAM</span></div>
-      <div class="stat" data-stat-pop style="--stat-d:.16s"><b>88</b><span>Web STYLES</span></div>
-      <div class="stat" data-stat-pop style="--stat-d:.24s"><b>03</b><span>finished Sites</span></div>
     </div>
   </div>
 </section>
@@ -457,7 +446,7 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
   <div class="wrap">
     <div class="cta animate-on-scroll">
       <div class="cta-copy">
-        <p class="sec-label" style="margin-bottom:24px" data-label-wipe>[05] Handshake</p>
+        <p class="sec-label" style="margin-bottom:24px" data-label-wipe>[03] Handshake</p>
         <h2 class="big" data-word-reveal>Give us the <span style="color:var(--blue)">null</span> state.</h2>
         <p>Empty product, stuck growth, or both — we fill it. Structured reply in two business days.</p>
       </div>
@@ -486,19 +475,17 @@ html.js [data-fade-up][data-fd="4"].fade-in{transition-delay:.4s}
       <a href="#services">Frontend</a>
       <a href="#services">Backend</a>
       <a href="#services">Fullstack</a>
-      <a href="#services">AI configuration</a>
+      <a href="#services">AI assistant</a>
     </div>
     <div class="foot-col">
-      <h4>Channels</h4>
-      <a href="#channels">Facebook (Meta)</a>
-      <a href="#channels">TikTok</a>
-      <a href="#channels">Instagram</a>
-      <a href="#channels">Google</a>
+      <h4>Advertising</h4>
+      <a href="#services">Facebook (Meta)</a>
+      <a href="#services">Instagram</a>
+      <a href="#services">Google</a>
     </div>
     <div class="foot-col">
       <h4>Studio</h4>
       <a href="#work">Selected work</a>
-      <a href="#numbers">Telemetry</a>
       <a href="#contact">Contact</a>
       <a href="https://wa.me/252636111002" target="_blank" rel="noopener">WhatsApp</a>
     </div>
